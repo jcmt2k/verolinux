@@ -11,7 +11,7 @@
 *.appimage
 *.appimage.zsync
 appimagetool*
-VERO-*.AppImage
+#VERO-*.AppImage
 
 # ------------------------------------------------------------------------------
 # 2. Entorno de Ejecución de Electron y Archivos Empaquetados (300+ MB)
