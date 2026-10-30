@@ -1,0 +1,97 @@
+# ==============================================================================
+# .gitignore para el Port Nativo de VERO Desktop a GNU/Linux
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Binarios Pesados y Paquetes de Distribución (Límite de GitHub: 100 MB)
+# ------------------------------------------------------------------------------
+# Los binarios .AppImage superan los 130 MB y deben ser publicados en GitHub
+# Releases en lugar de comitearse en el historial del repositorio git.
+*.AppImage
+*.appimage
+*.appimage.zsync
+appimagetool*
+VERO-*.AppImage
+
+# ------------------------------------------------------------------------------
+# 2. Entorno de Ejecución de Electron y Archivos Empaquetados (300+ MB)
+# ------------------------------------------------------------------------------
+# Ignora el runtime binario desempaquetado de Electron (binario 'vero' ~185 MB,
+# bibliotecas compartidas .so, archivos de recursos .pak y contenedor asar).
+# Se preservan únicamente los metadatos de integración XDG y scripts de arranque.
+/vero-linux-x64/*
+!/vero-linux-x64/AppRun
+!/vero-linux-x64/vero.desktop
+!/vero-linux-x64/vero.png
+!/vero-linux-x64/vero.svg
+!/vero-linux-x64/.DirIcon
+
+# Archivos de empaquetado ASAR generados (se generan a partir de extracted_asar/)
+*.asar
+*.asar.unpacked
+resources/app.asar
+
+# ------------------------------------------------------------------------------
+# 3. Datos Sensibles, Credenciales, Tokens y Archivos de Sesión
+# ------------------------------------------------------------------------------
+# Registros con volcado de tráfico, tokens JWT, refresh tokens o correos personales
+salida.txt
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Identificadores de dispositivo y claves locales
+device-id
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+.env
+.env*.local
+*.reg
+
+# ------------------------------------------------------------------------------
+# 4. Artefactos Temporales, Volcados y Respaldos en 'scratch/'
+# ------------------------------------------------------------------------------
+# Respaldos de código ofuscado original
+scratch/*.bak
+
+# Capturas de pantalla y recortes de depuración visual de interfaz
+scratch/*.png
+
+# Volcados de desofuscación intermedia de gran tamaño
+scratch/*_decoded.js
+scratch/*_clean.js
+
+# Scripts que importan o manipulan credenciales activas de Wine
+scratch/import_wine_session.js
+
+# ------------------------------------------------------------------------------
+# 5. Dependencias de Node.js
+# ------------------------------------------------------------------------------
+# Ignora node_modules estándar en la raíz o subdirectorios de compilación
+node_modules/
+
+# IMPORTANTE: Preservar las dependencias empaquetadas requeridas en extracted_asar
+# (incluye keytar.node ELF compilado para Linux y módulos internos @vero)
+!extracted_asar/node_modules/
+
+# ------------------------------------------------------------------------------
+# 6. Archivos del Sistema Operativo y Editores / IDEs
+# ------------------------------------------------------------------------------
+# Linux / macOS / Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+
+# Entornos de desarrollo
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
